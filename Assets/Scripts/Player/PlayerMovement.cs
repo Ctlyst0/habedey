@@ -3,8 +3,6 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Components")]
-    [SerializeField] private PlayerAnimator playerAnimator;
-
     [SerializeField] private float playerWalkSpeed = 5f;
     [SerializeField] private float playerSprintSpeed = 7f;
     [SerializeField] private float playerCrouchSpeed = 3f;
@@ -148,7 +146,11 @@ public class PlayerMovement : MonoBehaviour
         t *= t;
 
         float targetHeight = isCrouching ? crouchingHeight : standingHeight;
-        controller.height = Mathf.Lerp(startHeight, targetHeight, t);
+        float newHeight = Mathf.Lerp(startHeight, targetHeight, t);
+
+        float heightDelta = newHeight - controller.height;
+        controller.height = newHeight;
+        controller.center += new Vector3(0f, heightDelta * 0.5f, 0f);
 
         if (t > 1f)
         {
@@ -161,7 +163,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!isGrounded || isCrouching) return;
 
-        playerVelocity.y = Mathf.Sqrt(jumpHeight * -3.0f * gravity);
+        playerVelocity.y = Mathf.Sqrt(jumpHeight * -2.0f * gravity);
         OnJump?.Invoke();
     }
 

@@ -35,12 +35,8 @@ public class PlayerAnimator : MonoBehaviour
 
     private void UpdateLocomotion()
     {
-        float speed = movementInput.MovementInput.magnitude;
-
-        if (movement.IsSprinting)
-            speed = 1f;
-        else
-            speed *= 0.5f;
+        float inputMagnitude = Mathf.Clamp01(movementInput.MovementInput.magnitude);
+        float speed = movement.IsSprinting ? inputMagnitude : inputMagnitude * 0.5f;
 
         animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
     }
